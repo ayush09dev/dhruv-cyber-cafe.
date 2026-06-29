@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dhruv Cyber Cafe - Premium Interactive Portal</title>
+
+    <!-- Google Site Verification Tag -->
+    <meta name="google-site-verification" content="FZZw_JNbIcrjo24hzqfi4_1yaBY46QUxhr9Wo4v3dSA" />
+
+    <!-- Search Engine Optimization (SEO) Metadata -->
+    <meta name="description" content="Dhruv Cyber Cafe in Mahendragarh, Haryana. Authorized CSC & Digital Services Center providing high-speed admissions form filling, Aadhaar updates, digital banking, and custom online tasks with priority speed." />
+    <meta name="keywords" content="Dhruv Cyber Cafe, Dhruv Cyber Cafe Mahendragarh, Cyber Cafe Haryana, CSC Center Iqbalpur Nangli, Aadhaar Card Update Mahendragarh, Exam Form Filling, Digital Banking Mahendragarh, Ayush Builds" />
+    <meta name="author" content="Ayush" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Core typography settings */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020014;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Animated Psychedelic Liquid Gradient Backdrop */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, rgba(2, 0, 20, 1) 0%, rgba(5, 5, 15, 1) 100%);
+            filter: blur(18px);
+            opacity: 0.92;
+        }
+
+        .blob-1 {
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(114, 9, 183, 0.35) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -10%;
+            left: -18%;
+            animation: float-slow 12s ease-in-out infinite alternate;
+        }
+
+        .blob-2 {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(72, 149, 239, 0.32) 0%, rgba(0, 0, 0, 0) 70%);
+            bottom: -18%;
+            right: -12%;
+            animation: float-slow 14s ease-in-out infinite alternate-reverse;
+        }
+
+        .blob-3 {
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(247, 37, 133, 0.24) 0%, rgba(0, 0, 0, 0) 70%);
+            top: 22%;
+            left: 18%;
+            animation: swirl-slow 16s linear infinite;
+        }
+
+        @keyframes float-slow {
+            0% { transform: translateY(0px) scale(1) rotate(0deg); }
+            50% { transform: translateY(36px) scale(1.06) rotate(12deg); }
+            100% { transform: translateY(-28px) scale(0.98) rotate(-12deg); }
+        }
+
+        @keyframes swirl-slow {
+            0% { transform: rotate(0deg) translate(-24px, 24px); }
+            50% { transform: rotate(180deg) translate(24px, -24px); }
+            100% { transform: rotate(360deg) translate(-24px, 24px); }
+        }
+
+        /* Glassmorphism panel and button effects */
+        .glass-panel {
+            background: rgba(10, 8, 32, 0.66);
+            backdrop-filter: blur(8px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 20px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card-button {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-card-button:hover {
+            background: rgba(30, 24, 74, 0.75);
+            border-color: rgba(247, 37, 133, 0.45);
+            box-shadow: 0 0 32px rgba(247, 37, 133, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .glass-card-active {
+            background: rgba(72, 149, 239, 0.15) !important;
+            border-color: #4895ef !important;
+            box-shadow: 0 0 28px rgba(72, 149, 239, 0.3) !important;
+        }
+
+        /* Horizontal Carousel Slider Transition Track */
+        .slide-track {
+            display: flex;
+            width: 500%;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Text Neon Glow Effects */
+        .neon-glow-pink {
+            text-shadow: 0 0 15px rgba(247, 37, 133, 0.6), 0 0 30px rgba(247, 37, 133, 0.25);
+        }
+
+        .slide-frame {
+            min-height: calc(100vh - 190px);
+            flex: 0 0 20%;
+            max-width: 20%;
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Utility to ensure the checkbox toggle height is consistent */
+        label .after\:w-4::after {
+            width: 1rem;
+        }
+
+        /* Focus borders for interactive elements */
+        button:focus, input:focus {
+            outline: 2px solid rgba(99, 102, 241, 0.18);
+            outline-offset: 2px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .slide-frame { min-height: calc(100vh - 240px); }
+            .blob-1, .blob-2, .blob-3 { opacity: 0.75; }
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Swirling fluid backdrop layer -->
+    <div class="liquid-bg" aria-hidden="true">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
+
+    <!-- Top Navigation Header -->
+    <header class="w-full pt-6 pb-2 px-4 z-20">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg shadow-pink-500/20 text-lg">
+                    D
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white uppercase">
+                        Dhruv <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-blue-400">Cyber Cafe</span>
+                    </h1>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest font-semibold">Premium CSC & Digital Center</p>
+                </div>
+            </div>
+            
+            <!-- Slide Selector Navigation Panel -->
+            <div class="flex items-center gap-1.5 bg-slate-900/50 p-1 rounded-xl border border-gray-800">
+                <button onclick="changeSlide(0)" class="step-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-pink-500 text-white" id="step-0">Home</button>
+                <button onclick="changeSlide(1)" class="step-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all" id="step-1">Services</button>
+                <button onclick="changeSlide(2)" class="step-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all" id="step-2">Estimator</button>
+                <button onclick="changeSlide(3)" class="step-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all" id="step-3">Pledge</button>
+                <button onclick="changeSlide(4)" class="step-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all" id="step-4">Location</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide Frame Container Shell -->
+    <main class="flex-grow w-full max-w-6xl mx-auto px-4 py-3 z-10 flex flex-col justify-center relative">
+        <div class="w-full overflow-hidden relative rounded-3xl glass-panel p-6 md:p-8 min-h-[530px]">
+            
+            <div class="slide-track flex" style="width: 500%;" id="main-slide-track">
+                
+                <!-- SLIDE 1: INTRO / VALUE PROP -->
+                <div class="w-1/5 slide-frame flex flex-col justify-center items-center text-center px-4 md:px-12" id="slide-0">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/35 text-pink-400 text-xs font-semibold uppercase tracking-wider mb-6 animate-pulse">
+                        <i class="fa-solid fa-bolt"></i> Premium Digital Experience
+                    </div>
+                    <h2 class="text-4xl md:text-7xl font-extrabold tracking-tight text-white mb-6 uppercase leading-tight">
+                        Your Work is Our <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 neon-glow-pink">First Priority</span>
+                    </h2>
+                    <p class="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+                        Experience flawless high-speed form submissions, state ID configuration, and digital cash transfers with Mahendragarh's most trusted tech support hub.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="changeSlide(2)" class="px-8 py-4 bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 text-white font-bold rounded-xl transition-all duration-300 shadow-lg shadow-pink-500/20 uppercase tracking-wider text-xs flex items-center gap-2">
+                            <i class="fa-solid fa-calculator"></i> Calculate Cost Instantly
+                        </button>
+                        <button onclick="changeSlide(1)" class="px-8 py-4 bg-slate-900/60 hover:bg-slate-800 border border-gray-700 text-gray-300 font-bold rounded-xl transition-all duration-300 text-xs uppercase tracking-wider">
+                            Our Core Solutions
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: CORE SERVICE DISPLAY -->
+                <div class="w-1/5 slide-frame flex flex-col justify-center px-4 md:px-8" id="slide-1">
+                    <div class="text-center mb-8">
+                        <span class="text-xs uppercase tracking-widest text-blue-400 font-bold">Comprehensive Capabilities</span>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-white mt-1">CORE CYBER CAFÉ SERVICES</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Exams Card -->
+                        <div class="bg-slate-950/50 border border-gray-800/80 p-6 rounded-2xl">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-xl mb-4">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white mb-2">Exams & Admission Portals</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">JEE, NEET, state counseling, and employment registration forms compiled and submitted with absolute spelling accuracy.</p>
+                        </div>
+                        <!-- IDs Card -->
+                        <div class="bg-slate-950/50 border border-gray-800/80 p-6 rounded-2xl">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl mb-4">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white mb-2">Government ID Services</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Authorized processing and upgrades for Aadhaar, dynamic PAN generation, Voter cards, and digital family IDs.</p>
+                        </div>
+                        <!-- Digital Banking Card -->
+                        <div class="bg-slate-950/50 border border-gray-800/80 p-6 rounded-2xl">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-xl mb-4">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white mb-2">CSC Digital Banking</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Direct money transfers, secure utility invoice clearing, cash withdrawals via secure biometric AEPS links.</p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <button onclick="changeSlide(2)" class="px-5 py-2.5 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 rounded-xl text-xs font-semibold transition-all inline-flex items-center gap-2">
+                            Go to Pricing Calculator Slide <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: DETAILED LIVE ESTIMATOR -->
+                <div class="w-1/5 slide-frame flex flex-col justify-center px-1 md:px-4" id="slide-2">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        
+                        <!-- Left Option Selection Area (7 Columns) -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-gray-800 pb-3">
+                                <div>
+                                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-sliders text-pink-500"></i> Interactive Cost Estimator
+                                    </h3>
+                                    <p class="text-xs text-gray-400">Click elements below to configure your custom digital task sheet</p>
+                                </div>
+                                
+                                <!-- Student Discount switch toggle -->
+                                <div class="flex items-center gap-3 bg-purple-950/40 px-3 py-1.5 rounded-lg border border-purple-500/35">
+                                    <span class="text-[10px] font-bold text-purple-300 flex items-center gap-1">
+                                        <i class="fa-solid fa-graduation-cap"></i> Student (15% Off)
+                                    </span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="student-discount" class="sr-only peer" onchange="recalculatePrices()">
+                                        <div class="w-9 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-pink-500"></div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Customer identification tracker details -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-gray-400 mb-1 uppercase tracking-wider">Your Full Name</label>
+                                    <input type="text" id="cust-name" placeholder="Enter your name" class="w-full bg-slate-900/80 border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-gray-400 mb-1 uppercase tracking-wider">WhatsApp Phone Number</label>
+                                    <input type="tel" id="cust-phone" placeholder="Enter 10-digit number" class="w-full bg-slate-900/80 border border-gray-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Pricing Cards Grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="services-grid-container">
+                                <!-- Cards are built dynamically by Javascript below -->
+                            </div>
+                        </div>
+
+                        <!-- Right Invoice Summary Sidebar (5 Columns) -->
+                        <div class="lg:col-span-5 bg-slate-950/70 border border-white/5 p-5 rounded-2xl relative overflow-hidden">
+                            <div class="text-center pb-4 border-b border-gray-800/80">
+                                <span class="text-[10px] uppercase tracking-widest text-pink-400 font-bold">Estimated Cost Summary</span>
+                                <h4 class="text-4xl font-extrabold text-white mt-1">
+                                    ₹<span id="final-total">0</span>
+                                </h4>
+                                <span class="text-[10px] text-gray-400" id="savings-tag">Select items to start invoice</span>
+                            </div>
+
+                            <!-- Selected List Row -->
+                            <div class="py-4 space-y-2 min-h-[100px]" id="selected-items-summary">
+                                <div class="text-center text-xs text-gray-500 py-6" id="empty-state">
+                                    Please toggle items on the left panel
+                                </div>
+                            </div>
+
+                            <!-- Calculations Box -->
+                            <div class="border-t border-gray-800/80 pt-3 space-y-1.5 text-xs">
+                                <div class="flex justify-between text-gray-400">
+                                    <span>Total Base Price:</span>
+                                    <span>₹<span id="base-price">0</span></span>
+                                </div>
+                                <div class="flex justify-between text-pink-400 font-bold hidden" id="discount-row">
+                                    <span>Student discount:</span>
+                                    <span>-₹<span id="discount-val">0</span></span>
+                                </div>
+                                <div class="flex justify-between text-gray-400 font-medium">
+                                    <span>Priority Processing:</span>
+                                    <span class="text-green-400 font-bold">⚡ INCLUDED (FREE)</span>
+                                </div>
+                            </div>
+
+                            <button onclick="submitOrder()" class="w-full mt-4 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 hover:opacity-95 text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-300 text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-purple-500/10">
+                                <i class="fa-solid fa-ticket text-sm"></i> Confirm & Book Priority Spot
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: THE FLAWLESS GUARANTEE -->
+                <div class="w-1/5 slide-frame flex flex-col justify-center items-center text-center px-4 md:px-12" id="slide-3">
+                    <div class="w-20 h-20 bg-gradient-to-tr from-pink-500 to-purple-600 rounded-3xl flex items-center justify-center text-3xl text-white shadow-lg shadow-purple-500/25 mb-6">
+                        <i class="fa-solid fa-shield-halved animate-pulse"></i>
+                    </div>
+                    <h3 class="text-3xl md:text-5xl font-extrabold text-white uppercase mb-4 tracking-tight">Our Zero-Mistake Quality Pledge</h3>
+                    <p class="text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed mb-6">
+                        We don't do typical cyber cafe spelling errors or incorrect document scaling. At Dhruv Cyber Cafe, every critical exam submission and ID update is manually double-checked for complete validity.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl w-full mt-4">
+                        <div class="bg-slate-900/40 p-4 rounded-xl border border-gray-800">
+                            <span class="text-pink-400 font-bold text-2xl block">0%</span>
+                            <span class="text-xs text-gray-400 block mt-1">Form Rejections</span>
+                        </div>
+                        <div class="bg-slate-900/40 p-4 rounded-xl border border-gray-800">
+                            <span class="text-purple-400 font-bold text-2xl block">100%</span>
+                            <span class="text-xs text-gray-400 block mt-1">Data Privacy Security</span>
+                        </div>
+                        <div class="bg-slate-900/40 p-4 rounded-xl border border-gray-800">
+                            <span class="text-blue-400 font-bold text-2xl block">1st</span>
+                            <span class="text-xs text-gray-400 block mt-1">Priority Waiting Queue</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: CONTACT & ADDRESS -->
+                <div class="w-1/5 slide-frame flex flex-col justify-center px-4 md:px-8" id="slide-4">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-5 space-y-4">
+                            <span class="text-xs uppercase tracking-widest text-pink-400 font-bold">Drop in Today</span>
+                            <h3 class="text-3xl md:text-4xl font-extrabold text-white leading-tight uppercase">Visit Our Modern Workplace</h3>
+                            
+                            <div class="space-y-4 pt-2">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400 text-sm mt-0.5">
+                                        <i class="fa-solid fa-map-location-dot"></i>
+                                    </div>
+                                    <p class="text-xs text-gray-300 leading-relaxed">
+                                        <span class="font-bold text-white block">Physical Location:</span>
+                                        Vill-Iqbalpur Nangli, Nehru Nagar Road, Mahendragarh District, Haryana
+                                    </p>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 text-sm mt-0.5">
+                                        <i class="fa-solid fa-clock"></i>
+                                    </div>
+                                    <p class="text-xs text-gray-300 leading-relaxed">
+                                        <span class="font-bold text-white block">Timings & Workhours:</span>
+                                        08:00 AM - 08:00 PM (Everyday Online Support)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <a href="https://api.whatsapp.com/send?text=Hello%20Dhruv%20Cyber%20Cafe%20Support!%20I%20have%20an%20urgent%20digital%20task." target="_blank" class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 text-emerald-400 font-bold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wide transition-all mt-4">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> Send Urgent Inquiry
+                            </a>
+                        </div>
+
+                        <!-- Map Landmark Visualizer representation -->
+                        <div class="md:col-span-7 bg-slate-900/50 rounded-2xl border border-gray-800 p-6 flex flex-col justify-center items-center text-center">
+                            <div class="w-full max-w-sm h-48 rounded-xl border border-white/5 bg-slate-950/80 flex flex-col justify-center items-center relative overflow-hidden mb-4">
+                                <div class="absolute inset-0 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                                <div class="z-10 relative flex flex-col items-center">
+                                    <div class="w-12 h-12 bg-pink-500/20 rounded-full flex items-center justify-center text-pink-500 text-2xl animate-bounce mb-2">
+                                        <i class="fa-solid fa-location-crosshairs"></i>
+                                    </div>
+                                    <span class="text-xs font-bold tracking-wider text-white">Mahendragarh, Haryana</span>
+                                    <span class="text-[9px] text-gray-400">Vill-Iqbalpur Nangli Corridor</span>
+                                </div>
+                            </div>
+                            <h4 class="text-sm font-bold text-white mb-1">Landmark Direct Route</h4>
+                            <p class="text-xs text-gray-400">Conveniently mapped along the main Nehru Nagar Road corridor with dedicated, hassle-free customer parking spots.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Slides Arrow Controls -->
+            <button onclick="slideBackwards()" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/60 hover:bg-slate-800 border border-white/5 flex items-center justify-center text-white text-sm transition-all focus:outline-none z-10">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button onclick="slideForwards()" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/60 hover:bg-slate-800 border border-white/5 flex items-center justify-center text-white text-sm transition-all focus:outline-none z-10">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+    </main>
+
+    <!-- Bottom Indicator Pagination Dots -->
+    <div class="w-full flex justify-center items-center gap-2 py-4 z-20">
+        <span onclick="changeSlide(0)" class="nav-dot w-2 h-2 rounded-full cursor-pointer transition-all bg-pink-500" id="dot-0"></span>
+        <span onclick="changeSlide(1)" class="nav-dot w-2 h-2 rounded-full cursor-pointer transition-all bg-gray-600" id="dot-1"></span>
+        <span onclick="changeSlide(2)" class="nav-dot w-2 h-2 rounded-full cursor-pointer transition-all bg-gray-600" id="dot-2"></span>
+        <span onclick="changeSlide(3)" class="nav-dot w-2 h-2 rounded-full cursor-pointer transition-all bg-gray-600" id="dot-3"></span>
+        <span onclick="changeSlide(4)" class="nav-dot w-2 h-2 rounded-full cursor-pointer transition-all bg-gray-600" id="dot-4"></span>
+    </div>
+
+    <!-- Modal for Structured Checkout Output -->
+    <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm hidden px-4">
+        <div class="glass-panel rounded-2xl max-w-lg w-full p-6 border border-blue-500/30 text-center relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-16 h-16 bg-gradient-to-tr from-green-400 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/25">
+                <i class="fa-solid fa-circle-check text-3xl text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">Order Structured Successfully!</h3>
+            <p class="text-gray-300 text-sm mb-4">
+                Your high-priority request is compiled and ready. Click below to instantly dispatch it to <span class="font-bold text-pink-400">Dhruv Cyber Cafe Support</span> on WhatsApp for immediate setup.
+            </p>
+            
+            <div class="bg-slate-950 rounded-xl p-4 text-left font-mono text-[10px] text-blue-300 border border-slate-800 max-h-40 overflow-y-auto mb-5" id="order-preview">
+                <!-- Text summary dynamically built -->
+            </div>
+
+            <a id="whatsapp-link" href="#" target="_blank" class="block w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Send Secure WhatsApp Order Form
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Modal for Validations -->
+    <div id="alert-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm hidden px-4">
+        <div class="glass-panel rounded-2xl max-w-sm w-full p-6 border border-red-500/30 text-center">
+            <div class="w-12 h-12 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-3 text-red-500 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 class="text-base font-bold text-white mb-1">Missing Setup Details</h4>
+            <p class="text-gray-400 text-xs mb-4" id="alert-message">Please fill in your basic contact information.</p>
+            <button onclick="closeAlertModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded-xl text-xs transition-colors">
+                Understood
+            </button>
+        </div>
+    </div>
+
+    <!-- Clean Footer with Developer Verification Stamp -->
+    <footer class="w-full bg-slate-950/80 border-t border-gray-900/60 py-5 px-4 text-center z-10 flex flex-col gap-2 justify-center items-center">
+        <p class="text-[10px] text-gray-500 tracking-wide uppercase">
+            &copy; 2026 Dhruv Cyber Cafe. Nehru Nagar Road, Vill-Iqbalpur Nangli, Haryana.
+        </p>
+        <p class="text-xs text-slate-400">
+            Designed & Developed by <a href="https://x.com/AyushBuilds" target="_blank" class="text-pink-400 font-bold underline hover:text-pink-300 transition-colors">Ayush (@AyushBuilds)</a>
+        </p>
+    </footer>
+
+    <!-- Unified Business logic and layout scripts -->
+    <script>
+        /* Carousel sliding controller parameters */
+        let activeSlideIdx = 0;
+        const totalSlides = 5;
+
+        // Slide transition offset manager
+        function updateSlidePosition() {
+            const track = document.getElementById("main-slide-track");
+            track.style.transform = `translateX(-${activeSlideIdx * 20}%)`;
+            
+            // Active header pill indicator highlights
+            document.querySelectorAll(".step-btn").forEach((btn, idx) => {
+                if (idx === activeSlideIdx) {
+                    btn.classList.add("bg-pink-500", "text-white");
+                    btn.classList.remove("text-gray-400");
+                } else {
+                    btn.classList.remove("bg-pink-500", "text-white");
+                    btn.classList.add("text-gray-400");
+                }
+            });
+
+            // Active bottom slide navigation dots
+            document.querySelectorAll(".nav-dot").forEach((dot, idx) => {
+                if (idx === activeSlideIdx) {
+                    dot.classList.add("bg-pink-500");
+                    dot.classList.remove("bg-gray-600");
+                } else {
+                    dot.classList.remove("bg-pink-500");
+                    dot.classList.add("bg-gray-600");
+                }
+            });
+        }
+
+        function slideForwards() {
+            activeSlideIdx = (activeSlideIdx + 1) % totalSlides;
+            updateSlidePosition();
+        }
+
+        function slideBackwards() {
+            activeSlideIdx = (activeSlideIdx - 1 + totalSlides) % totalSlides;
+            updateSlidePosition();
+        }
+
+        function changeSlide(slideIndex) {
+            activeSlideIdx = slideIndex;
+            updateSlidePosition();
+        }
+
+        /* Cost Calculator core items list mapping */
+        const servicePriceList = [
+            {
+                id: "exam-form",
+                title: "JEE / NEET Portal Registration",
+                price: 150,
+                desc: "100% error-free form submissions with exact scanned resizing assets.",
+                icon: "fa-solid fa-file-signature"
+            },
+            {
+                id: "govt-id",
+                title: "Aadhaar / PAN Update",
+                price: 100,
+                desc: "Database upgrades, demographic editing, and print verification routing.",
+                icon: "fa-solid fa-id-card"
+            },
+            {
+                id: "color-print",
+                title: "High-Res Printing & Lamination",
+                price: 50,
+                desc: "Project reports, visual files and high-density secure lamination setups.",
+                icon: "fa-solid fa-print"
+            },
+            {
+                id: "csc-bank",
+                title: "CSC Banking & Utility Payment",
+                price: 60,
+                desc: "Direct cash wire transfers and biometric cash withdrawal routing pipelines.",
+                icon: "fa-solid fa-wallet"
+            }
+        ];
+
+        let selectedCartSet = new Set();
+
+        /* Dynamic elements generation */
+        function buildCalculatorElements() {
+            const container = document.getElementById("services-grid-container");
+            container.innerHTML = "";
+            servicePriceList.forEach(service => {
+                const card = document.createElement("div");
+                card.id = `calc-tile-${service.id}`;
+                card.className = "glass-panel glass-card-button rounded-xl p-4 cursor-pointer flex flex-col justify-between border border-gray-800/80";
+                card.onclick = () => toggleCalculationCart(service.id);
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400 text-xs">
+                                <i class="${service.icon}"></i>
+                            </div>
+                            <span class="text-xs font-bold text-white bg-white/5 px-2 py-0.5 rounded">₹${service.price}</span>
+                        </div>
+                        <h4 class="font-bold text-xs text-white mb-1">${service.title}</h4>
+                        <p class="text-[10px] text-gray-400 leading-relaxed">${service.desc}</p>
+                    </div>
+                    <div class="text-[9px] text-gray-500 flex items-center gap-1 mt-3 selection-indicator">
+                        <i class="fa-regular fa-square"></i> Select This Service
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* Toggle state selection inside estimator */
+        function toggleCalculationCart(id) {
+            const card = document.getElementById(`calc-tile-${id}`);
+            const indicator = card.querySelector(".selection-indicator");
+            if (selectedCartSet.has(id)) {
+                selectedCartSet.delete(id);
+                card.classList.remove("glass-card-active");
+                indicator.innerHTML = `<i class="fa-regular fa-square"></i> Select This Service`;
+                indicator.className = "text-[9px] text-gray-500 flex items-center gap-1 mt-3 selection-indicator";
+            } else {
+                selectedCartSet.add(id);
+                card.classList.add("glass-card-active");
+                indicator.innerHTML = `<i class="fa-solid fa-square-check text-blue-400"></i> Added to checklist`;
+                indicator.className = "text-[9px] text-blue-400 font-bold flex items-center gap-1 mt-3 selection-indicator";
+            }
+            recalculatePrices();
+        }
+
+        /* Dynamic live billing logic */
+        function recalculatePrices() {
+            let baseTotalSum = 0;
+            const summaryContainer = document.getElementById("selected-items-summary");
+            
+            summaryContainer.innerHTML = "";
+            
+            if (selectedCartSet.size === 0) {
+                const emptyDiv = document.createElement("div");
+                emptyDiv.className = "text-center text-xs text-gray-500 py-6";
+                emptyDiv.id = "empty-state";
+                emptyDiv.innerText = "Please toggle items on the left panel";
+                summaryContainer.appendChild(emptyDiv);
+                document.getElementById("base-price").innerText = "0";
+                document.getElementById("final-total").innerText = "0";
+                document.getElementById("discount-row").classList.add("hidden");
+                document.getElementById("savings-tag").innerText = "Select items to start invoice";
+                return;
+            }
+            
+            selectedCartSet.forEach(serviceId => {
+                const item = servicePriceList.find(s => s.id === serviceId);
+                if (!item || typeof item.price !== 'number') return;
+                baseTotalSum += Number(item.price);
+                const row = document.createElement("div");
+                row.className = "flex justify-between items-center bg-slate-900/40 p-2.5 rounded-lg border border-gray-800 text-[11px]";
+                row.innerHTML = `
+                    <span class="text-gray-300 font-medium"><i class="fa-solid fa-circle text-[4px] text-pink-500 mr-2"></i> ${item.title}</span>
+                    <span class="font-bold text-white">₹${item.price}</span>
+                `;
+                summaryContainer.appendChild(row);
+            });
+            
+            const baseRounded = Math.round(baseTotalSum);
+            document.getElementById("base-price").innerText = String(baseRounded);
+            
+            const isStudent = document.getElementById("student-discount").checked;
+            let finalPriceValue = baseRounded;
+            
+            if (isStudent && baseRounded > 0) {
+                const discountAmount = Math.round(baseRounded * 0.15);
+                finalPriceValue = baseRounded - discountAmount;
+                document.getElementById("discount-val").innerText = String(discountAmount);
+                document.getElementById("discount-row").classList.remove("hidden");
+                document.getElementById("savings-tag").innerText = `Student discount active! Saved ₹${discountAmount}`;
+            } else {
+                document.getElementById("discount-row").classList.add("hidden");
+                document.getElementById("savings-tag").innerText = "Fast scheduling queue unlocked.";
+            }
+            document.getElementById("final-total").innerText = String(Math.round(finalPriceValue));
+        }
+
+        /* WhatsApp Order Processing Submissions API Formats */
+        function submitOrder() {
+            const customerNameInput = document.getElementById("cust-name").value.trim();
+            const customerPhoneInput = document.getElementById("cust-phone").value.trim();
+            const isStudentChecked = document.getElementById("student-discount").checked;
+            
+            if (!customerNameInput || !customerPhoneInput) {
+                showModalAlert("Please enter your name and WhatsApp phone number so we can process your priority booking reservation!");
+                return;
+            }
+            if (selectedCartSet.size === 0) {
+                showModalAlert("Please choose at least one digital service card from the grid to run compilation.");
+                return;
+            }
+            
+            let cartListSummaryString = "";
+            selectedCartSet.forEach(serviceId => {
+                const s = servicePriceList.find(item => item.id === serviceId);
+                if (!s) return;
+                cartListSummaryString += `- ${s.title} (₹${s.price})\n`;
+            });
+            
+            const baseCostValueNum = parseInt(document.getElementById("base-price").innerText || "0", 10);
+            const finalCostValueNum = parseInt(document.getElementById("final-total").innerText || "0", 10);
+            const savedAmount = Math.max(0, baseCostValueNum - finalCostValueNum);
+            const discountStatusInfo = isStudentChecked ? `Student Discount: 15% (Saved ₹${savedAmount})` : 'Standard Rate';
+            
+            const formattedMessage = `⚡ DHRUV CYBER CAFE PRIORITY ORDER ⚡\n-----------------------------------------\nCustomer Name: ${customerNameInput}\nPhone Number: ${customerPhoneInput}\nPriority Level: FIRST-QUEUE HIGH SPEED WORK\n\nSELECTED CYBER SERVICES:\n${cartListSummaryString}\n-----------------------------------------\nBase Cost: ₹${baseCostValueNum}\nApplied Deal: ${discountStatusInfo}\nESTIMATED NET PAYABLE: ₹${finalCostValueNum}\n\nLOCATION: Vill-Iqbalpur Nangli, Nehru Nagar Road, Mahendragarh District, Haryana\n-----------------------------------------\n*Thank you! Please submit and execute on high-priority.*`;
+            
+            document.getElementById("order-preview").innerText = formattedMessage;
+            
+            const rawUrlEncoded = encodeURIComponent(formattedMessage);
+            const generatedWhatsAppURL = `https://api.whatsapp.com/send?text=${rawUrlEncoded}`;
+            document.getElementById("whatsapp-link").href = generatedWhatsAppURL;
+            
+            document.getElementById("booking-modal").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("booking-modal").classList.add("hidden");
+        }
+
+        function showModalAlert(msg) {
+            document.getElementById("alert-message").innerText = msg;
+            document.getElementById("alert-modal").classList.remove("hidden");
+        }
+
+        function closeAlertModal() {
+            document.getElementById("alert-modal").classList.add("hidden");
+        }
+
+        /* Run initializer on screen load */
+        window.addEventListener('DOMContentLoaded', () => {
+            buildCalculatorElements();
+            updateSlidePosition();
+        });
+    </script>
+</body>
+</html>
